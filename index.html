@@ -1,0 +1,177 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Land Registry Blockchain Portal</title>
+
+    <!-- Web3 -->
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.5.2/dist/web3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/crypto-js@4.1.1/crypto-js.min.js"></script>
+    <script src="app.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            background: #f3f4f9;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            background: #111827;
+            color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 20px;
+        }
+
+        .sidebar h2 {
+            margin: 0 0 40px 0;
+            text-align: center;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #d1d5db;
+            padding: 12px;
+            margin: 8px 0;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .sidebar a:hover {
+            background: #374151;
+        }
+
+        .content {
+            margin-left: 280px;
+            padding: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            max-width: 700px;
+            margin-bottom: 30px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            font-size: 15px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .success {
+            background: #4ade80;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            color: black;
+        }
+
+        .error {
+            background: #f87171;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            color: black;
+        }
+
+        .loader {
+            display: none;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .block {
+            background: white;
+            padding: 15px;
+            border-left: 5px solid #2563eb;
+            border-radius: 6px;
+            margin: 10px 0;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>LSR Portal</h2>
+        <a href="#" onclick="showPage('register')">Register Property</a>
+        <a href="#" onclick="showPage('search')">Search Property</a>
+        <a href="admin.html">Registrar Admin</a>
+    </div>
+
+    <!-- Main content -->
+    <div class="content">
+
+        <!-- Register Property -->
+        <div class="card" id="registerPage">
+            <h2>Register / Transfer Property</h2>
+
+            <input id="pid" placeholder="Property ID">
+            <input id="district" placeholder="District">
+            <input id="taluk" placeholder="Taluk">
+            <input id="village" placeholder="Village">
+            <input id="owner" placeholder="Owner Name">
+
+            <label>Upload Document:</label>
+            <input type="file" id="doc">
+
+            <button onclick="registerProperty()">Submit Property</button>
+
+            <div class="loader" id="loading">Uploading & Processing...</div>
+            <div id="registerMsg"></div>
+        </div>
+
+        <!-- Search -->
+        <div class="card" id="searchPage" style="display:none;">
+            <h2>Search Property History</h2>
+
+            <input id="pidSearch" placeholder="Enter Property ID to search">
+            <button onclick="searchProperty()">Search</button>
+
+            <div id="result"></div>
+        </div>
+
+    </div>
+
+<script>
+    function showPage(page) {
+        document.getElementById("registerPage").style.display = "none";
+        document.getElementById("searchPage").style.display = "none";
+
+        if (page === "register") {
+            document.getElementById("registerPage").style.display = "block";
+        } else {
+            document.getElementById("searchPage").style.display = "block";
+        }
+    }
+</script>
+
+</body>
+</html>
